@@ -26,9 +26,14 @@ import uuid
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = "your-secret-key"
+if os.environ.get("VERCEL"):
+    app.instance_path = "/tmp"
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///univault.db"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key")
+
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
+    "DATABASE_URL"
+)
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.config["UPLOAD_FOLDER"] = os.path.join(
