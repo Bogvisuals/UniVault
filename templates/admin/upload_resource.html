@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Upload Resource - UniVault
+{% endblock %}
+
+
+{% block page_heading %}
+Upload Resource
+{% endblock %}
+
+
+{% block content %}
+
+<div class="upload-container">
+
+    <div class="upload-card">
+
+        <h1>
+            Upload Academic Resource
+        </h1>
+
+        <p class="upload-description">
+            Add an academic material for students to access.
+        </p>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <div class="form-group">
+
+                <label for="title">
+                    Resource Title
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. CSC 301 Lecture Notes"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Brief description of the resource"
+                    rows="4"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="course">
+                    Course
+                </label>
+
+                <input
+                    type="text"
+                    id="course"
+                    name="course"
+                    placeholder="e.g. CSC 301"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="department">
+                    Department
+                </label>
+
+                <input
+                    type="text"
+                    id="department"
+                    name="department"
+                    placeholder="e.g. Computer Science"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="level">
+                    Level
+                </label>
+
+                <select
+                    id="level"
+                    name="level"
+                    required
+                >
+
+                    <option value="">
+                        Select Level
+                    </option>
+
+                    <option value="100">
+                        100 Level
+                    </option>
+
+                    <option value="200">
+                        200 Level
+                    </option>
+
+                    <option value="300">
+                        300 Level
+                    </option>
+
+                    <option value="400">
+                        400 Level
+                    </option>
+
+                    <option value="500">
+                        500 Level
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="file">
+                    Academic File
+                </label>
+
+                <input
+                    type="file"
+                    id="file"
+                    name="file"
+                    accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt"
+                    required
+                >
+
+                <small>
+                    Allowed: PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX and TXT.
+                    Maximum size: 50MB.
+                </small>
+
+            </div>
+
+
+            <button type="submit">
+                Upload Resource
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

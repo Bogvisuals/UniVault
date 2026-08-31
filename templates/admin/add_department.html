@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Department - UniVault
+{% endblock %}
+
+{% block page_heading %}
+Add Department
+{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-header">
+
+        <h1>
+            Add Department
+        </h1>
+
+        <p>
+            Add a new department under
+            <strong>{{ faculty.name }}</strong>.
+        </p>
+
+    </div>
+
+
+    <form
+        method="POST"
+        class="admin-form"
+    >
+
+        <div class="form-group">
+
+            <label for="name">
+                Department Name
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="e.g. Computer Science"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="upload-resource-button"
+            >
+                Add Department
+            </button>
+
+
+            <a
+                href="{{ url_for(
+                    'manage_departments',
+                    faculty_id=faculty.id
+                ) }}"
+                class="cancel-button"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

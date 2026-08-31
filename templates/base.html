@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}UniVault{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- MOBILE TOPBAR -->
+
+    <div class="mobile-topbar">
+
+        <button
+            class="hamburger-button"
+            id="hamburgerButton"
+            type="button"
+            aria-label="Open navigation"
+        >
+            ☰
+        </button>
+
+        <div class="mobile-logo">
+            UniVault
+        </div>
+
+    </div>
+
+
+    <!-- MOBILE OVERLAY -->
+
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+
+    <div class="app-layout">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+
+                <h1>UniVault</h1>
+
+                <span>Academic Resource Hub</span>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                {% if session.get("user_role") == "student" %}
+
+                    <!-- STUDENT NAVIGATION -->
+
+                    <a href="{{ url_for('student_dashboard') }}">
+                        Dashboard
+                    </a>
+
+
+                {% elif session.get("user_role") == "admin" %}
+
+                    <!-- ADMIN NAVIGATION -->
+
+                    <a href="{{ url_for('admin_dashboard') }}">
+                        Dashboard
+                    </a>
+
+
+                    <a href="{{ url_for('manage_users') }}">
+                        Manage Users
+                    </a>
+
+
+                    <a href="{{ url_for('manage_faculties') }}">
+                        Manage Faculties
+                    </a>
+
+                {% endif %}
+
+
+                <!-- SHARED NAVIGATION -->
+
+                <a href="{{ url_for('resources') }}">
+                    Resources
+                </a>
+
+
+                <a href="{{ url_for('profile') }}">
+                    Profile
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="user-info">
+
+                    <strong>
+                        {{ session.get("user_name") }}
+                    </strong>
+
+                    <span>
+                        {{ session.get("user_role")|capitalize }}
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="logout-link"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <h2>
+                    {% block page_heading %}
+                    Dashboard
+                    {% endblock %}
+                </h2>
+
+            </header>
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="flash {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <!-- PAGE CONTENT -->
+
+            <section class="content">
+
+                {% block content %}
+
+                {% endblock %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- MOBILE SIDEBAR SCRIPT -->
+
+    <script>
+
+        const hamburgerButton =
+            document.getElementById("hamburgerButton");
+
+
+        const sidebar =
+            document.getElementById("sidebar");
+
+
+        const sidebarOverlay =
+            document.getElementById("sidebarOverlay");
+
+
+        hamburgerButton.addEventListener("click", function () {
+
+            sidebar.classList.toggle("sidebar-open");
+
+            sidebarOverlay.classList.toggle(
+                "overlay-visible"
+            );
+
+        });
+
+
+        sidebarOverlay.addEventListener("click", function () {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+            sidebarOverlay.classList.remove(
+                "overlay-visible"
+            );
+
+        });
+
+
+        const sidebarLinks =
+            sidebar.querySelectorAll("a");
+
+
+        sidebarLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                sidebar.classList.remove(
+                    "sidebar-open"
+                );
+
+                sidebarOverlay.classList.remove(
+                    "overlay-visible"
+                );
+
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
+

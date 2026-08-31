@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniVault — Student Academic Resource Repository</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="landing-page">
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="landing-navbar">
+        <div class="landing-nav-container">
+
+            <!-- LOGO -->
+            <a href="{{ url_for('landing') }}" class="landing-logo">
+                <span class="logo-main">UniVault</span>
+                <span class="logo-sub">Academic Resource Repository</span>
+            </a>
+
+            <!-- DESKTOP NAVIGATION -->
+            <div class="landing-nav-links">
+                <a href="{{ url_for('login') }}" class="nav-login">
+                    Log In
+                </a>
+
+                <a href="{{ url_for('register') }}" class="nav-signup">
+                    Sign Up
+                </a>
+            </div>
+
+            <!-- MOBILE MENU BUTTON -->
+            <button class="landing-menu-button"
+                    id="landingMenuButton"
+                    type="button"
+                    aria-label="Open navigation menu">
+                ☰
+            </button>
+
+        </div>
+
+        <!-- MOBILE NAVIGATION -->
+        <div class="landing-mobile-menu" id="landingMobileMenu">
+
+            <a href="{{ url_for('login') }}">
+                Log In
+            </a>
+
+            <a href="{{ url_for('register') }}" class="mobile-signup">
+                Sign Up
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- =====================================================
+         HERO SECTION
+    ====================================================== -->
+
+    <main>
+
+        <section class="landing-hero">
+
+            <div class="landing-hero-container">
+
+                <div class="hero-content">
+
+                    <span class="hero-badge">
+                        🎓 Student Academic Resource Repository
+                    </span>
+
+                    <h1>
+                        Your Academic Resources,
+                        <span>All in One Place.</span>
+                    </h1>
+
+                    <p>
+                        UniVault gives students a centralized platform to
+                        discover, access and share academic materials,
+                        including lecture notes, past questions, assignments,
+                        course outlines and tutorials.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="{{ url_for('register') }}" class="hero-signup">
+                            Get Started
+                        </a>
+
+                        <a href="{{ url_for('login') }}" class="hero-login">
+                            Already have an account?
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- HERO VISUAL -->
+
+                <div class="hero-visual">
+
+                    <div class="hero-card hero-card-main">
+
+                        <div class="hero-card-header">
+                            <div class="hero-card-icon">📚</div>
+
+                            <div>
+                                <strong>UniVault</strong>
+                                <small>Academic Resources</small>
+                            </div>
+                        </div>
+
+                        <div class="hero-resource-list">
+
+                            <div class="hero-resource">
+                                <span>📄</span>
+                                <div>
+                                    <strong>Lecture Notes</strong>
+                                    <small>Course materials</small>
+                                </div>
+                            </div>
+
+                            <div class="hero-resource">
+                                <span>📝</span>
+                                <div>
+                                    <strong>Past Questions</strong>
+                                    <small>Previous examinations</small>
+                                </div>
+                            </div>
+
+                            <div class="hero-resource">
+                                <span>📋</span>
+                                <div>
+                                    <strong>Assignments</strong>
+                                    <small>Academic tasks</small>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card floating-card-one">
+                        <span>✓</span>
+                        <div>
+                            <strong>Organized</strong>
+                            <small>By faculty & course</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card-two">
+                        <span>⬇</span>
+                        <div>
+                            <strong>Easy Access</strong>
+                            <small>Study anywhere</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             EXPLORE / FEATURES SECTION
+        ====================================================== -->
+
+        <section class="explore-section">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        WHAT YOU CAN FIND
+                    </span>
+
+                    <h2>
+                        Everything You Need
+                        <span>for Your Studies.</span>
+                    </h2>
+
+                    <p>
+                        UniVault brings the academic resources you need
+                        together in one organized platform.
+                    </p>
+
+                </div>
+
+
+                <div class="explore-grid">
+
+                    <!-- CARD 1 -->
+
+                    <div class="explore-card">
+
+                        <div class="explore-icon">
+                            📚
+                        </div>
+
+                        <h3>
+                            Lecture Notes
+                        </h3>
+
+                        <p>
+                            Access course materials and lecture notes
+                            shared by students and lecturers.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARD 2 -->
+
+                    <div class="explore-card">
+
+                        <div class="explore-icon">
+                            📝
+                        </div>
+
+                        <h3>
+                            Past Questions
+                        </h3>
+
+                        <p>
+                            Prepare for examinations with previous
+                            examination questions and materials.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARD 3 -->
+
+                    <div class="explore-card">
+
+                        <div class="explore-icon">
+                            📋
+                        </div>
+
+                        <h3>
+                            Assignments
+                        </h3>
+
+                        <p>
+                            Find academic assignments and useful
+                            resources to support your coursework.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARD 4 -->
+
+                    <div class="explore-card">
+
+                        <div class="explore-icon">
+                            📑
+                        </div>
+
+                        <h3>
+                            Course Outlines
+                        </h3>
+
+                        <p>
+                            Stay informed about your courses,
+                            topics and academic requirements.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARD 5 -->
+
+                    <div class="explore-card">
+
+                        <div class="explore-icon">
+                            🎓
+                        </div>
+
+                        <h3>
+                            Tutorials
+                        </h3>
+
+                        <p>
+                            Discover additional learning resources
+                            to improve your understanding.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARD 6 -->
+
+                    <div class="explore-card">
+
+                        <div class="explore-icon">
+                            🤝
+                        </div>
+
+                        <h3>
+                            Student Sharing
+                        </h3>
+
+                        <p>
+                            Share useful academic resources and
+                            help other students learn.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SIMPLE CTA
+        ====================================================== -->
+
+        <section class="landing-cta">
+
+            <div class="section-container">
+
+                <div class="cta-content">
+
+                    <span class="section-label">
+                        GET STARTED
+                    </span>
+
+                    <h2>
+                        Build a Better Academic
+                        <span>Study Experience.</span>
+                    </h2>
+
+                    <p>
+                        Create your UniVault account and start accessing
+                        academic resources today.
+                    </p>
+
+                    <a href="{{ url_for('register') }}" class="cta-button">
+                        Create an Account
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="landing-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <strong>UniVault</strong>
+                <span>
+                    CSC 320 Project - Student Academic Resource Repository
+                </span>
+            </div>
+
+            <div class="footer-copyright">
+                &copy; 2026 UniVault. All rights reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         MOBILE MENU SCRIPT
+    ====================================================== -->
+
+    <script>
+        const menuButton = document.getElementById("landingMenuButton");
+        const mobileMenu = document.getElementById("landingMobileMenu");
+
+        menuButton.addEventListener("click", function () {
+            mobileMenu.classList.toggle("mobile-menu-open");
+        });
+    </script>
+
+</body>
+</html>
+

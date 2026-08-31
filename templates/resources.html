@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+
+{% block title %}
+Resources - UniVault
+{% endblock %}
+
+{% block page_heading %}
+Academic Resources
+{% endblock %}
+
+{% block content %}
+
+{% if session.get("user_role") == "admin" %}
+
+<div class="resource-actions">
+
+
+<a
+    href="{{ url_for('upload_resource') }}"
+    class="upload-resource-button"
+>
+    + Upload Resource
+</a>
+
+
+</div>
+
+{% endif %}
+
+<div class="resource-header">
+
+
+<div>
+
+    <h1>
+        Academic Resources
+    </h1>
+
+    <p>
+        Browse and access materials available on UniVault.
+    </p>
+
+</div>
+
+
+</div>
+
+<!-- =====================================================
+     RESOURCE SEARCH / FILTER
+===================================================== -->
+
+<div class="resource-search">
+
+
+<form
+    method="GET"
+    action="{{ url_for('resources') }}"
+>
+
+    <!-- SEARCH -->
+
+    <div class="search-group">
+
+        <label for="search">
+            Search
+        </label>
+
+        <input
+            type="text"
+            id="search"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search title, course, department or description..."
+        >
+
+    </div>
+
+
+    <!-- FACULTY -->
+
+    <div class="search-group">
+
+        <label for="faculty_id">
+            Faculty
+        </label>
+
+        <select
+            id="faculty_id"
+            name="faculty_id"
+        >
+
+            <option value="">
+                All Faculties
+            </option>
+
+            {% for faculty in faculties %}
+
+                <option
+                    value="{{ faculty.id }}"
+                    {% if selected_faculty|string == faculty.id|string %}
+                        selected
+                    {% endif %}
+                >
+
+                    {{ faculty.name }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- DEPARTMENT -->
+
+    <div class="search-group">
+
+        <label for="department">
+            Department
+        </label>
+
+        <select
+            id="department"
+            name="department"
+        >
+
+            <option value="">
+                All Departments
+            </option>
+
+            {% for department_item in departments %}
+
+                <option
+                    value="{{ department_item.name }}"
+                    data-faculty="{{ department_item.faculty_id }}"
+                    {% if selected_department == department_item.name %}
+                        selected
+                    {% endif %}
+                >
+
+                    {{ department_item.name }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- COURSE -->
+
+    <div class="search-group">
+
+        <label for="course">
+            Course
+        </label>
+
+        <select
+            id="course"
+            name="course"
+        >
+
+            <option value="">
+                All Courses
+            </option>
+
+            {% for course_item in courses %}
+
+                <option
+                    value="{{ course_item }}"
+                    {% if selected_course == course_item %}
+                        selected
+                    {% endif %}
+                >
+
+                    {{ course_item }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- LEVEL -->
+
+    <div class="search-group">
+
+        <label for="level">
+            Level
+        </label>
+
+        <select
+            id="level"
+            name="level"
+        >
+
+            <option value="">
+                All Levels
+            </option>
+
+            <option
+                value="100"
+                {% if selected_level == "100" %}selected{% endif %}
+            >
+                100 Level
+            </option>
+
+            <option
+                value="200"
+                {% if selected_level == "200" %}selected{% endif %}
+            >
+                200 Level
+            </option>
+
+            <option
+                value="300"
+                {% if selected_level == "300" %}selected{% endif %}
+            >
+                300 Level
+            </option>
+
+            <option
+                value="400"
+                {% if selected_level == "400" %}selected{% endif %}
+            >
+                400 Level
+            </option>
+
+            <option
+                value="500"
+                {% if selected_level == "500" %}selected{% endif %}
+            >
+                500 Level
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- SEARCH ACTIONS -->
+
+    <div class="search-actions">
+
+        <button type="submit">
+            Search
+        </button>
+
+        <a href="{{ url_for('resources') }}">
+            Clear
+        </a>
+
+    </div>
+
+</form>
+
+
+</div>
+
+<!-- =====================================================
+     RESOURCE GRID
+===================================================== -->
+
+<div class="resource-grid">
+
+
+{% if resources %}
+
+    {% for resource in resources %}
+
+        <div class="resource-card">
+
+            <div class="resource-icon">
+                📄
+            </div>
+
+
+            <div class="resource-info">
+
+                <h3>
+                    {{ resource.title }}
+                </h3>
+
+
+                <p>
+                    {{ resource.description or "No description available." }}
+                </p>
+
+
+                <div class="resource-meta">
+
+                    <span>
+                        {{ resource.course }}
+                    </span>
+
+                    <span>
+                        {{ resource.level }} Level
+                    </span>
+
+                </div>
+
+
+                <small>
+                    Department: {{ resource.department }}
+                </small>
+
+
+                <small>
+                    Uploaded by {{ resource.uploader.full_name }}
+                </small>
+
+
+                <div class="resource-buttons">
+
+                    <a
+                        href="{{ url_for(
+                            'download_resource',
+                            resource_id=resource.id
+                        ) }}"
+                        class="download-button"
+                    >
+                        Download
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+
+{% else %}
+
+    <div class="empty-state">
+
+        <h3>
+            No resources available
+        </h3>
+
+        <p>
+            Academic resources will appear here once they are uploaded.
+        </p>
+
+    </div>
+
+{% endif %}
+
+
+</div>
+
+<!-- =====================================================
+     FACULTY → DEPARTMENT FILTER
+===================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const facultySelect =
+            document.getElementById("faculty_id");
+
+        const departmentSelect =
+            document.getElementById("department");
+
+
+        function filterDepartments() {
+
+            const selectedFaculty =
+                facultySelect.value;
+
+            const options =
+                departmentSelect.querySelectorAll(
+                    "option"
+                );
+
+
+            options.forEach(
+                function (option) {
+
+                    // Always show "All Departments"
+                    if (option.value === "") {
+
+                        option.style.display = "";
+
+                        return;
+
+                    }
+
+
+                    const departmentFaculty =
+                        option.dataset.faculty;
+
+
+                    // No faculty selected
+                    if (!selectedFaculty) {
+
+                        option.style.display = "";
+
+                    }
+
+                    // Faculty selected
+                    else if (
+                        departmentFaculty === selectedFaculty
+                    ) {
+
+                        option.style.display = "";
+
+                    }
+
+                    else {
+
+                        option.style.display = "none";
+
+                        // Reset if currently selected
+                        if (
+                            option.selected
+                        ) {
+
+                            departmentSelect.value = "";
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        facultySelect.addEventListener(
+            "change",
+            filterDepartments
+        );
+
+
+        // Run when page loads
+        filterDepartments();
+
+    }
+);
+
+</script>
+
+{% endblock %}

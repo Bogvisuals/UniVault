@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Dashboard - UniVault
+{% endblock %}
+
+{% block page_heading %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+
+    <h1>
+        Welcome, {{ session.get("user_name") }} 👋
+    </h1>
+
+    <p>
+        Manage UniVault users and academic resources.
+    </p>
+
+</div>
+
+
+<div class="dashboard-grid">
+
+    <!-- USERS -->
+
+    <div class="dashboard-card">
+
+        <span class="card-icon">
+            👥
+        </span>
+
+        <h3>
+            Users
+        </h3>
+
+        <p>
+            Manage registered UniVault users.
+        </p>
+
+        <a href="{{ url_for('manage_users') }}">
+            Manage Users →
+        </a>
+
+    </div>
+
+
+    <!-- RESOURCES -->
+
+    <div class="dashboard-card">
+
+        <span class="card-icon">
+            📚
+        </span>
+
+        <h3>
+            Resources
+        </h3>
+
+        <p>
+            View and manage academic resources.
+        </p>
+
+        <a href="{{ url_for('resources') }}">
+            View Resources →
+        </a>
+
+    </div>
+
+
+    <!-- UPLOAD -->
+
+    <div class="dashboard-card">
+
+        <span class="card-icon">
+            ⬆️
+        </span>
+
+        <h3>
+            Upload Resource
+        </h3>
+
+        <p>
+            Upload lecture notes, past questions and other academic materials.
+        </p>
+
+        <a href="{{ url_for('upload_resource') }}">
+            Upload Resource →
+        </a>
+
+    </div>
+
+</div>
+
+<!-- FACULTIES -->
+
+<div class="dashboard-card">
+
+
+<span class="card-icon">
+    🏛️
+</span>
+
+<h3>
+    Faculties
+</h3>
+
+<p>
+    Manage faculties and organize the university structure.
+</p>
+
+<a href="{{ url_for('manage_faculties') }}">
+    Manage Faculties →
+</a>
+
+
+</div>
+
+
+{% endblock %}
+

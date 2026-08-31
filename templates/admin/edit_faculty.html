@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Faculty - UniVault
+{% endblock %}
+
+{% block page_heading %}
+Edit Faculty
+{% endblock %}
+
+{% block content %}
+
+<div class="upload-container">
+
+
+<div class="upload-card">
+
+    <h1>
+        Edit Faculty
+    </h1>
+
+    <p class="upload-description">
+        Update the faculty information.
+    </p>
+
+
+    <form method="POST">
+
+        <div class="form-group">
+
+            <label for="name">
+                Faculty Name
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ faculty.name }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="description">
+                Description
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="4"
+            >{{ faculty.description or "" }}</textarea>
+
+        </div>
+
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+    </form>
+
+</div>
+
+
+</div>
+
+{% endblock %}
