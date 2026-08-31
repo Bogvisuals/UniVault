@@ -24,7 +24,10 @@ import uuid
 # APPLICATION CONFIGURATION
 # =========================================================
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    instance_path="/tmp/instance"
+)
 
 if os.environ.get("VERCEL"):
     app.instance_path = "/tmp"
@@ -36,10 +39,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
 )
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-app.config["UPLOAD_FOLDER"] = os.path.join(
-    app.root_path,
-    "uploads"
-)
+app.config["UPLOAD_FOLDER"] = "/tmp/uploads"
 
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
 
